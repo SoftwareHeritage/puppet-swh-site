@@ -18,11 +18,41 @@ class profile::ceph::base {
   })
 
   include ::profile::proxmox::apt_keys
-  ::apt::source {'ceph':
-    ensure   => 'present',
-    location => "http://download.proxmox.com/debian/ceph-${ceph_release}",
-    release  => $::lsbdistcodename,
-    tag      => ['ceph', 'proxmox'],
+
+  # Manage apt source list depending on the debian distribution
+  $release_codename = $facts['os']['distro']['codename']
+  $source_name = 'ceph'
+
+  case $release_codename: {
+    'trixie': {
+      $previous_source_list_filepath = "/etc/apt/sources.list.d/${source_name}.list"
+      file { $previous_source_list_filepath:
+        ensure => absent,
+      }
+
+      ::apt::source { $source_name:
+        ensure        => 'present',
+        source_format => 'sources'
+        location      => "http://download.proxmox.com/debian/ceph-${ceph_release}",
+        release       => $release_codename,
+        keyring       => "/usr/share/keyrings/proxmox-archive-keyring.gpg",
+        repos         => 'no-subscription',
+        tag           => ['ceph', 'proxmox'],
+        require       => File[$previous_source_list_filepath],
+      }
+    }
+
+    'bookworm': {
+      ::apt::source {$source_name:
+        ensure   => 'present',
+        location => "http://download.proxmox.com/debian/ceph-${ceph_release}",
+        release  => $release_codename,
+        tag      => ['ceph', 'proxmox'],
+      }
+    }
+    default: {
+      fail("unsupported os ${release_codename}")
+    }
   }
 
   Apt::Source<| tag == 'ceph' |> -> Package<| tag == 'ceph' |>
