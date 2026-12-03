@@ -783,6 +783,17 @@ users:
       benjamin.geer@inria.fr:
         type: ssh-ed25519
         key: AAAAC3NzaC1lZDI1NTE5AAAAIM9wSVFqShmJoTbUZ6OtRG4w4QMOpYQsrAmCgras6CIX
+  pierrick:
+    uid: 1049
+    full_name: Pierrick Brun
+    shell: /bin/bash
+    groups:
+      - swhdev
+      - swhteam
+    authorized_keys:
+      pierrick@kirby:
+        type: ssh-ed25519
+        key: kAAAAC3NzaC1lZDI1NTE5AAAAICX4fpNTpiJ5899cV2KN7TQF3DZUqbLQ9TK3ANwE+qru
   # Do not allocate uid: 3002, used for Tommaso Fontana on specific hosts
 
 groups:
