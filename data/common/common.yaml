@@ -794,6 +794,19 @@ users:
       pierrick@kirby:
         type: ssh-ed25519
         key: kAAAAC3NzaC1lZDI1NTE5AAAAICX4fpNTpiJ5899cV2KN7TQF3DZUqbLQ9TK3ANwE+qru
+  ekwaly:
+    uid: 1050
+    full_name: Mykael Vigo
+    shell: /bin/bash
+    groups:
+      # - adm
+      # - sudo
+      - swhdev
+      - swhteam
+    authorized_keys:
+      ekwaly@softwareheritage:
+        type: ssh-ed25519
+        key: AAAAC3NzaC1lZDI1NTE5AAAAIBVqxhFFZwgEyjrMVv60fzFqDJnpo0QQG8JMs5RLqzzL
   # Do not allocate uid: 3002, used for Tommaso Fontana on specific hosts
 
 groups:
