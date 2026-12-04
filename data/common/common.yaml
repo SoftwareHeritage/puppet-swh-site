@@ -1277,11 +1277,15 @@ letsencrypt::certificates:
       - tate.softwareheritage.org
       - wg.softwareheritage.org
       - wiki.softwareheritage.org
+      - minio.admin.swh.network
+      - inbox.staging.swh.network
+      - auth.staging.swh.network
       - datasets.staging.swh.network
       - deposit.staging.swh.network
       - docs.staging.swh.network
       - graphql.staging.swh.network
       - objstorage.staging.swh.network
+      - osporadar.staging.swh.network
       - webapp.staging.swh.network
   netbox:
     domains:
