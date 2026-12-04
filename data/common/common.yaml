@@ -1242,6 +1242,8 @@ letsencrypt::certificates:
       - archive.softwareheritage.org
       - auth.softwareheritage.org
       - bitbucket-archive.softwareheritage.org
+      - coarnotify-inbox.softwareheritage.org
+      - datasets.softwareheritage.org
       - debian.softwareheritage.org
       - deposit.softwareheritage.org
       - docs.softwareheritage.org
@@ -1256,16 +1258,20 @@ letsencrypt::certificates:
       - moma.softwareheritage.org
       - objstorage.softwareheritage.org
       - pergamon.softwareheritage.org
+      - provenance-export.softwareheritage.org
       - sentry.softwareheritage.org
       - stats.export.softwareheritage.org
+      - storage-cassandra-ro.softwareheritage.org
+      - stories.softwareheritage.org
       - tate.softwareheritage.org
       - wg.softwareheritage.org
       - wiki.softwareheritage.org
+      - datasets.staging.swh.network
       - deposit.staging.swh.network
+      - docs.staging.swh.network
       - graphql.staging.swh.network
       - objstorage.staging.swh.network
       - webapp.staging.swh.network
-    deploy_hook: gandi_paas
   netbox:
     domains:
       - inventory.internal.admin.swh.network
