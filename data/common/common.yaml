@@ -3358,7 +3358,7 @@ prometheus::server::defaults_config:
     enable_admin_api: true
   storage:
     tsdb:
-      retention: '30d'
+      retention: '14d'
       min-block-duration: '2h'
       max-block-duration: '2h'
 
@@ -3579,7 +3579,7 @@ thanos::stores:
     store:
       port-http: 19193
       port-grpc: 19093
-      max-time: '-29d'  # Prometheus retention is 30d
+      max-time: '-13d'  # Prometheus retention is 14d
     compact:
       port-http: 19293
   mmca:
