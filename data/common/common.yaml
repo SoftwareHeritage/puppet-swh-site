@@ -798,9 +798,10 @@ users:
     uid: 1050
     full_name: Mykael Vigo
     shell: /bin/bash
+    password: "%{alias('users::ekwaly::password')}"
     groups:
-      # - adm
-      # - sudo
+      - adm
+      - sudo
       - swhdev
       - swhteam
     authorized_keys:
