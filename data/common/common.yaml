@@ -775,6 +775,7 @@ users:
   bgeer:
     uid: 1048
     full_name: Benjamin Geer
+    password: "%{alias('users::bgeer::password')}"
     shell: /bin/bash
     groups:
       - swhdev
