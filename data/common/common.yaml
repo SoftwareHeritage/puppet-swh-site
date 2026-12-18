@@ -813,6 +813,7 @@ users:
     uid: 1051
     fullname: Neha Oudin
     shell: /bin/bash
+    password: "%{alias('users::guinness::password')}"
     groups:
       - swhdev
       - swhteam
